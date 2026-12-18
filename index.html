@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9edf2">
+<title>For Natasha — a quiet little archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--ink:#51434d;--muted:#988591;--rose:#d8a8b7;--blue:#b8cbd9;--gold:#c7a66e;--paper:#fffaf8;--line:#ead9df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 10% 5%,#f6dfe8 0,transparent 34%),radial-gradient(ellipse at 90% 75%,#dce9f1 0,transparent 36%),linear-gradient(140deg,#fbf4f1,#f1f2f7);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#bd9eaa .7px,transparent .7px);background-size:21px 21px;z-index:0}
+#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.spark{position:absolute;color:#c8a96f;opacity:0;animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--delay);font-size:var(--s);text-shadow:0 0 12px #fff}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.55) rotate(0)}50%{opacity:.8;transform:scale(1.2) rotate(35deg)}}
+.wrap{position:relative;z-index:1;width:min(900px,92%);margin:auto;padding:25px 0 55px}
+header{text-align:center;padding:35px 10px 27px}.kicker,.micro{font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:10px;color:#a78d99}
+h1{font-size:clamp(48px,10vw,82px);font-weight:300;line-height:.98;margin:18px 0 10px;color:#795f6c}h1 em{font-weight:400;color:#c28fa1}
+.subtitle{font-size:19px;color:#907d88;line-height:1.6;max-width:520px;margin:15px auto}.flourish{color:var(--gold);letter-spacing:10px;font-size:18px;margin:20px}.date{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;color:#a58c98}
+.shell{background:rgba(255,250,248,.82);border:1px solid rgba(197,166,106,.32);border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 22px 70px #715d6b14;backdrop-filter:blur(13px)}
+.welcome{text-align:center;font-size:20px;line-height:1.7;color:#806c77;margin:0 auto 23px;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{position:relative;text-align:left;min-height:128px;padding:19px 18px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#fffdfb,#fff7f8);color:var(--ink);cursor:pointer;transition:.3s;overflow:hidden}
+.tile:after{content:"✧";position:absolute;right:15px;top:12px;color:#c7a66e;font-size:17px;opacity:.7}.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:#d5aeba;box-shadow:0 13px 30px #9277861c;outline:none}
+.tile .n{font:9px 'DM Sans',sans-serif;letter-spacing:2px;color:#b397a2}.tile strong{display:block;font-size:24px;font-weight:400;margin:11px 0 4px;color:#765e6b}.tile small{font:11px 'DM Sans',sans-serif;color:#9d8b94;letter-spacing:.25px}
+.tile.special{background:linear-gradient(135deg,#f8e9ee,#f3edf4 60%,#edf3f7);border-color:#e5cdd6}.tile.hidden{background:linear-gradient(135deg,#f2edf5,#f9eff1);border-style:dashed}
+.page{display:none;animation:enter .55s cubic-bezier(.2,.7,.2,1) both}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+.page-head{text-align:center;margin:4px 0 25px}.page-head h2{font-size:37px;font-weight:400;color:#806574;margin:8px 0}.page-head p{font:11px 'DM Sans',sans-serif;color:#a18d98;letter-spacing:1px}
+.copy{font-size:19px;line-height:1.85;color:#77636e}.copy p{margin:0 0 15px}.quote{border-left:1px solid #c7a66e;padding:5px 0 5px 18px;margin:22px 0;color:#957a87;font-style:italic;font-size:22px;line-height:1.55}
+.sign{text-align:right;color:#a88493;font-style:italic;font-size:20px;margin-top:25px}.back{display:inline-flex;align-items:center;gap:8px;margin:25px 0 0;border:1px solid #e6d5dc;border-radius:30px;padding:11px 17px;background:#fffaf8;color:#907584;cursor:pointer;font:11px 'DM Sans',sans-serif;letter-spacing:.5px}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.memory-card{margin:0;border:1px solid #ead8df;border-radius:17px;padding:8px;background:#fffdfb;box-shadow:0 8px 24px #92778612;overflow:hidden}
+.memory-card img{width:100%;height:auto;max-height:520px;object-fit:cover;display:block;border-radius:11px;background:#f2e8ec}.memory-card figcaption{text-align:center;padding:10px 4px 5px;color:#987f8c;font:10px 'DM Sans',sans-serif;letter-spacing:1px}
+.memory-note{text-align:center;font-size:17px;line-height:1.8;color:#8a7580}
+.pinbox{max-width:310px;margin:22px auto;text-align:center}.pinbox input{width:100%;border:1px solid #e3cdd5;background:#fffdfc;border-radius:13px;padding:14px;text-align:center;font:20px 'DM Sans',sans-serif;letter-spacing:10px;color:#765e6b;outline:none}
+.pinbox button{border:0;border-radius:30px;padding:12px 20px;margin-top:12px;background:linear-gradient(110deg,#d9aeba,#b9cbd8);color:#fff;font:11px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}.error{min-height:20px;color:#b77f91;font:11px 'DM Sans',sans-serif;margin-top:10px}
+.locked-gallery{display:none}.locked-gallery.open{display:block;animation:enter .45s ease}
+footer{text-align:center;margin:28px 0 0;font:9px 'DM Sans',sans-serif;letter-spacing:2px;color:#aa98a1}
+@media(max-width:520px){.grid{gap:9px}.tile{min-height:119px;padding:15px 13px}.tile strong{font-size:21px}.tile small{font-size:10px}.copy{font-size:18px}.memory-grid{gap:8px}.memory-card{padding:5px}.memory-card figcaption{font-size:9px}}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+<div class="wrap">
+<header>
+  <div class="kicker">a little archive of memories & good wishes</div>
+  <h1>For <em>Natasha</em></h1>
+  <div class="flourish">✧ ── ♡ ── ✧</div>
+  <div class="date">19 DECEMBER · A DAY WORTH REMEMBERING</div>
+  <p class="subtitle">Not every meaningful chapter needs a perfect ending.<br>Some memories deserve a quiet place to stay.</p>
+</header>
+<main class="shell">
+<section id="home" class="page active">
+  <p class="welcome">একটা ছোট্ট জায়গা—কিছু স্মৃতি, কিছু না-বলা কথা, অনেকখানি সম্মান আর তোমার জন্য কিছু আন্তরিক দোয়া।<br><span style="color:#b2939e">সময় নিয়ে প্রতিটি দরজা খুলে দেখো।</span></p>
+  <div class="grid">
+    <button class="tile" data-open="letter"><span class="n">01 / A NOTE</span><strong>A Little Note</strong><small>কিছু কথা, শুধু তোমার জন্য</small></button>
+    <button class="tile" data-open="chapter"><span class="n">02 / MEMORIES</span><strong>Our Chapter</strong><small>যে সময়টা মনে থেকে যায়</small></button>
+    <button class="tile" data-open="prayer"><span class="n">03 / DU'A</span><strong>A Prayer for You</strong><small>তোমার ভালো থাকার প্রার্থনা</small></button>
+    <button class="tile" data-open="respect"><span class="n">04 / RESPECT</span><strong>With Respect</strong><small>সম্মান কখনো পুরোনো হয় না</small></button>
+    <button class="tile" data-open="unsaid"><span class="n">05 / UNSAID</span><strong>Unsaid Feelings</strong><small>কিছু মনখারাপ, কিছু নীরবতা</small></button>
+    <button class="tile" data-open="wish"><span class="n">06 / BIRTHDAY</span><strong>Birthday Wishes</strong><small>নতুন বছরের জন্য শুভকামনা</small></button>
+    <button class="tile" data-open="gallery"><span class="n">07 / PHOTOGRAPHS</span><strong>Little Moments</strong><small>স্মৃতির ছোট্ট পরিচয়</small></button>
+    <button class="tile special" data-open="letter2"><span class="n">08 / A CHAPTER</span><strong>A Chapter Without an Ending</strong><small>সব গল্পের শেষ লেখা থাকে না</small></button>
+    <button class="tile hidden" data-open="secret"><span class="n">✧ PRIVATE CORNER</span><strong>A Hidden Place</strong><small>একটা ছোট্ট গোপন দরজা · PIN required</small></button>
+  </div>
+</section>
+<section id="letter" class="page"><div class="page-head"><div class="micro">01 · a note</div><h2>A Little Note</h2><p>SOME WORDS ARE BETTER LEFT GENTLE</p></div><div class="copy"><p>Natasha, কিছু মানুষ জীবনের একটা সময়ে এসে অনেকটা জায়গা জুড়ে থাকে। সময় বদলায়, দূরত্ব তৈরি হয়, কথা কমে যায়—তবুও একসময়কার সুন্দর মুহূর্তগুলো তাদের নিজস্ব জায়গায় থেকে যায়।</p><p>আজ কোনো প্রত্যাশা নিয়ে নয়, শুধু মন থেকে তোমার দিনটা সুন্দর হোক—এই কথাটুকু বলতেই এই ছোট্ট আয়োজন।</p><p>তোমার প্রতি আমার সম্মানটুকু সবসময় অটুট থাকুক। ভালো থেকো, নিজের মতো করে।</p></div><div class="sign">— Rifat</div></section>
+<section id="chapter" class="page"><div class="page-head"><div class="micro">02 · memories</div><h2>Our Chapter</h2><p>THE LITTLE THINGS THAT STAY</p></div><div class="copy"><p>একটা সময় ছিল—অনেক কথা, ছোট ছোট হাসি, পরিচিত কিছু অভ্যাস আর এমন কিছু মুহূর্ত, যেগুলো তখন হয়তো খুব সাধারণ মনে হতো। পরে বুঝেছি, সাধারণ দিনগুলোর ভেতরেই অনেক সুন্দর স্মৃতি লুকিয়ে থাকে।</p><p>সবকিছু আগের মতো থাকে না। মানুষ বদলায়, সময় বদলায়, জীবনের পথও আলাদা হয়ে যায়। কিন্তু কোনো সময়ের ভালো স্মৃতিকে অস্বীকার করতে হয় না।</p></div><div class="quote">“Some moments pass. Their meaning doesn't always have to.”</div><div class="sign">A chapter, still remembered.</div></section>
+<section id="prayer" class="page"><div class="page-head"><div class="micro">03 · du'a</div><h2>A Prayer for You</h2><p>ONLY GOOD THINGS, ALWAYS</p></div><div class="copy"><p>আল্লাহ তোমার জীবনটা সহজ করে দিন। তোমার মনে প্রশান্তি দিন, শরীর সুস্থ রাখুন, প্রতিটি ভালো চেষ্টায় বরকত দিন।</p><p>তোমার জীবনের প্রতিটি কঠিন সময় সহজ হয়ে যাক। তুমি যেন সঠিক সিদ্ধান্ত নিতে পারো, নিজের স্বপ্নের পথে এগিয়ে যেতে পারো এবং ভালো মানুষদের সান্নিধ্যে থাকতে পারো।</p><p>তোমার পরিবার, ভবিষ্যৎ আর প্রতিটি নতুন সকাল—সবকিছুর জন্য রইল আন্তরিক দোয়া। আমিন।</p></div><div class="sign">With sincere prayers. ✧</div></section>
+<section id="respect" class="page"><div class="page-head"><div class="micro">04 · respect</div><h2>With Respect</h2><p>NO EXPECTATIONS, JUST RESPECT</p></div><div class="copy"><p>কোনো সম্পর্ক বা সময়ের মূল্য শুধু তার বর্তমান অবস্থান দিয়ে মাপা যায় না। জীবনের কোনো এক সময়ে তুমি যে জায়গাটুকু জুড়ে ছিলে, সেটুকুর প্রতি আমার সম্মান আছে।</p><p>তোমার নিজের জীবন, নিজের সিদ্ধান্ত আর নিজের শান্তির প্রতি আমার শ্রদ্ধা থাকবে। তোমার পথ সুন্দর হোক—সত্যিই এটাই চাই।</p></div><div class="quote">“Respect remains, even when things change.”</div><div class="sign">Always with respect.</div></section>
+<section id="unsaid" class="page"><div class="page-head"><div class="micro">05 · unsaid feelings</div><h2>Unsaid Feelings</h2><p>A QUIET CORNER OF THE HEART</p></div><div class="copy"><p>কিছু দিন এমন আসে, যখন পুরোনো কোনো কথা হঠাৎ মনে পড়ে যায়। পরিচিত কোনো গান, কোনো জায়গা, কিংবা একদম সাধারণ একটা মুহূর্ত—অকারণেই মনটা একটু ভারী হয়ে ওঠে।</p><p>হ্যাঁ, মাঝে মাঝে তোমার কথা মনে পড়ে। কিছু স্মৃতি মিস করি, কিছু সময়ের জন্য মন খারাপও হয়। তবে সেই অনুভূতিগুলোকে কোনো দাবি বা প্রত্যাশায় বদলে দিতে চাই না।</p><p>সব অনুভূতির উত্তর প্রয়োজন হয় না। কিছু অনুভূতি নীরবে থেকে গেলেও সত্যি থাকে।</p></div><div class="sign">— Rifat</div></section>
+<section id="wish" class="page"><div class="page-head"><div class="micro">06 · birthday</div><h2>Happy Birthday</h2><p>A NEW YEAR, A NEW PAGE</p></div><div class="copy"><p>শুভ জন্মদিন, Natasha. নতুন বছরটা তোমার জন্য শান্তি, সুস্থতা, ভালো থাকা আর অনেক সুন্দর সম্ভাবনা নিয়ে আসুক। নিজের স্বপ্নগুলোর দিকে এগিয়ে যেও, নিজের মতো করে ভালো থেকো।</p><p>জীবনের প্রতিটি নতুন অধ্যায় তোমার জন্য আরও সুন্দর হোক। আজকের দিনটা হাসি, ভালোবাসা আর সুন্দর মুহূর্তে ভরে উঠুক।</p></div><div class="sign">With warm wishes,<br>Rifat ✧</div></section>
+<section id="gallery" class="page"><div class="page-head"><div class="micro">07 · archive index</div><h2>Little Moments</h2><p>A GLIMPSE OF THE MEMORIES KEPT HERE</p></div><p class="memory-note">এই archive-এ রাখা আছে ১০টি ছবি। পুরো collection-টি PIN দেওয়া private gallery-তে রাখা হয়েছে।</p><div class="quote">“A photograph can keep a moment close, long after the day has passed.”</div><div class="sign">✧</div></section>
+<section id="letter2" class="page"><div class="page-head"><div class="micro">08 · a chapter</div><h2>A Chapter Without an Ending</h2><p>SOME STORIES STAY UNFINISHED</p></div><div class="copy"><p>সব গল্পের শেষটা একরকম হয় না। কিছু গল্প থেমে যায়, কিছু গল্পের পথ আলাদা হয়ে যায়—তবুও তাদের কিছু পৃষ্ঠা স্মৃতির ভেতর যত্ন করে রাখা থাকে।</p><p>এই অধ্যায়টাকে কোনো প্রশ্ন, অভিযোগ কিংবা প্রত্যাশা দিয়ে মনে রাখতে চাই না। মনে থাকুক কিছু হাসি, কিছু পরিচিত মুহূর্ত, আর জীবনের একটা সময়ের সুন্দর স্মৃতি হয়ে।</p><p>যেখানে যে থাকি, ভালো থাকাটাই সবচেয়ে জরুরি।</p></div><div class="quote">“Not every chapter needs a final page to be remembered.”</div><div class="sign">✧ Nimpata</div></section>
+<section id="secret" class="page"><div class="page-head"><div class="micro">private corner</div><h2>A Hidden Place</h2><p>THIS LITTLE DOOR HAS A PIN</p></div>
+ <div id="pinArea" class="pinbox"><p class="memory-note">একটা ছোট্ট ব্যক্তিগত জায়গা। PIN দিয়ে দরজাটা খোলো।</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="4 digit PIN"><br><button id="unlock">UNLOCK THE PAGE</button><div class="error" id="error"></div></div>
+ <div id="secretContent" class="locked-gallery"><p class="memory-note">Ten photographs — gathered here as a keepsake.</p>
+ <div class="memory-grid">
+  <figure class="memory-card"><img src="assets/memory-01.jpeg" loading="lazy" alt="Memory photograph 1"><figcaption>MEMORY 01 · A MOMENT KEPT</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-02.jpeg" loading="lazy" alt="Memory photograph 2"><figcaption>MEMORY 02 · OUTDOOR DAYS</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-03.jpeg" loading="lazy" alt="Memory photograph 3"><figcaption>MEMORY 03 · LITTLE MOMENTS</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-04.jpeg" loading="lazy" alt="Memory photograph 4"><figcaption>MEMORY 04 · THROUGH THE FRAME</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-05.jpeg" loading="lazy" alt="Memory photograph 5"><figcaption>MEMORY 05 · A DETAIL TO REMEMBER</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-06.jpeg" loading="lazy" alt="Memory photograph 6"><figcaption>MEMORY 06 · THE LITTLE DETAILS</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-07.jpeg" loading="lazy" alt="Memory photograph 7"><figcaption>MEMORY 07 · A QUIET MOMENT</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-08.jpeg" loading="lazy" alt="Memory photograph 8"><figcaption>MEMORY 08 · A DAY TO KEEP</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-09.jpg" loading="lazy" alt="Memory photograph 9"><figcaption>MEMORY 09 · A MOMENT KEPT</figcaption></figure>
+  <figure class="memory-card"><img src="assets/memory-10.jpg" loading="lazy" alt="Memory photograph 10"><figcaption>MEMORY 10 · A LITTLE DETAIL</figcaption></figure>
+ </div>
+ <p class="memory-note" style="font-size:14px;margin-top:22px">A small collection, kept with care. ✧</p></div>
+</section>
+<button class="back" id="back" style="display:none">← BACK TO THE MAIN PAGE</button>
+</main>
+<footer>MADE WITH CARE · MEMORIES, PRAYERS & RESPECT</footer>
+</div>
+<script>
+const sparkleRoot=document.getElementById('sparkles');
+for(let i=0;i<42;i++){let s=document.createElement('span');s.className='spark';s.textContent=['✧','·','✦','⋆'][i%4];s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--d',(3+Math.random()*5)+'s');s.style.setProperty('--delay',(-Math.random()*8)+'s');s.style.setProperty('--s',(8+Math.random()*12)+'px');sparkleRoot.appendChild(s)}
+const pages=[...document.querySelectorAll('.page')],back=document.getElementById('back');
+function show(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));back.style.display=id==='home'?'none':'inline-flex';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+back.addEventListener('click',()=>show('home'));
+document.getElementById('unlock').addEventListener('click',()=>{if(document.getElementById('pin').value==='1912'){document.getElementById('pinArea').style.display='none';document.getElementById('secretContent').classList.add('open')}else{document.getElementById('error').textContent='That PIN does not match. Try again.';document.getElementById('pin').value=''}});
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+</script>
+</body></html>
